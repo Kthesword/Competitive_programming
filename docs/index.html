@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitive Programming - Kalid Adem</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#eab308;--orange:#f97316;--red:#ef4444;--emerald:#10b981;
+  --bg:#0a0806;--surface:rgba(234,179,8,0.06);--glass:rgba(234,179,8,0.08);
+  --glass-border:rgba(249,115,22,0.2);--text:#e2e8f0;--text-dim:#94a3b8;
+  --radius:16px;--glow:0 0 40px rgba(234,179,8,0.12);
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.6}
+.bg-mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-mesh .orb{position:absolute;border-radius:50%;filter:blur(80px);animation:float 20s ease-in-out infinite}
+.bg-mesh .orb:nth-child(1){width:500px;height:500px;background:radial-gradient(circle,rgba(234,179,8,0.12),transparent 70%);top:-10%;left:-5%}
+.bg-mesh .orb:nth-child(2){width:400px;height:400px;background:radial-gradient(circle,rgba(249,115,22,0.1),transparent 70%);bottom:10%;right:-5%;animation-delay:-7s}
+.bg-mesh .orb:nth-child(3){width:350px;height:350px;background:radial-gradient(circle,rgba(239,68,68,0.07),transparent 70%);top:40%;left:30%;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.1)}66%{transform:translate(-20px,30px) scale(0.9)}}
+.container{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(10,8,6,0.75);border-bottom:1px solid var(--glass-border)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+.nav-icon{width:28px;height:28px}
+.nav-brand{font-size:1.2rem;font-weight:700;color:var(--gold);text-decoration:none}
+.hero{padding:110px 0 50px;text-align:center}
+.badge{display:inline-flex;gap:8px;padding:6px 16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:999px;font-size:0.75rem;color:var(--gold);letter-spacing:1.5px;margin-bottom:20px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:14px}
+.hero h1 .accent{background:linear-gradient(135deg,var(--gold),var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1rem;color:var(--text-dim);max-width:600px;margin:0 auto 30px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:60px}
+.stat{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;text-align:center;backdrop-filter:blur(10px)}
+.stat-num{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.8rem;color:var(--text-dim);margin-top:4px}
+.section-title{font-size:1.5rem;font-weight:700;text-align:center;margin-bottom:32px}.section-title .accent{color:var(--gold)}
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:60px}
+.diff-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;backdrop-filter:blur(10px);border-top:3px solid}
+.diff-card.easy{border-top-color:var(--emerald)}.diff-card.medium{border-top-color:var(--gold)}.diff-card.hard{border-top-color:var(--red)}
+.diff-card h3{font-size:1.1rem;margin-bottom:8px}
+.diff-card .count{font-size:2.2rem;font-weight:800;margin-bottom:4px}
+.diff-card.easy .count{color:var(--emerald)}.diff-card.medium .count{color:var(--gold)}.diff-card.hard .count{color:var(--red)}
+.diff-card p{font-size:0.85rem;color:var(--text-dim)}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:60px}
+.topic{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:16px;backdrop-filter:blur(10px);text-align:center}
+.topic h4{font-size:0.9rem;color:var(--gold);margin-bottom:4px}
+.topic p{font-size:0.8rem;color:var(--text-dim)}
+.sample-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:60px}
+.sample{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;backdrop-filter:blur(10px)}
+.sample .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.7rem;font-weight:600;margin-bottom:8px}
+.sample .tag.easy{background:rgba(16,185,129,0.15);color:var(--emerald)}
+.sample .tag.medium{background:rgba(234,179,8,0.15);color:var(--gold)}
+.sample .tag.hard{background:rgba(239,68,68,0.15);color:var(--red)}
+.sample h4{font-size:0.95rem;margin-bottom:6px}
+.sample p{font-size:0.8rem;color:var(--text-dim)}
+.tech-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:60px}
+.tech-tag{padding:8px 16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:999px;font-size:0.82rem;color:var(--text-dim)}
+footer{text-align:center;padding:40px 0;border-top:1px solid var(--glass-border);color:var(--text-dim);font-size:0.85rem}
+footer a{color:var(--gold);text-decoration:none}
+.chat-toggle{position:fixed;bottom:24px;right:24px;z-index:200;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(234,179,8,0.25);transition:transform 0.3s}
+.chat-toggle:hover{transform:scale(1.1)}
+.chat-toggle svg{width:28px;height:28px;fill:#fff}
+.chat-panel{position:fixed;bottom:90px;right:24px;z-index:200;width:380px;max-height:500px;border-radius:var(--radius);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(10,8,6,0.92);border:1px solid var(--glass-border);display:none;flex-direction:column;box-shadow:var(--glow)}
+.chat-panel.open{display:flex}
+.chat-header{padding:14px;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center}
+.chat-header h3{font-size:0.95rem;color:var(--gold)}
+.chat-close{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:1.3rem}
+.chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:200px;max-height:340px}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:0.85rem;line-height:1.5}
+.chat-msg.bot{background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.12);align-self:flex-start}
+.chat-msg.user{background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.15);align-self:flex-end}
+.chat-input-area{padding:12px;border-top:1px solid var(--glass-border);display:flex;gap:8px}
+.chat-input-area input{flex:1;background:rgba(234,179,8,0.05);border:1px solid var(--glass-border);border-radius:999px;padding:10px 16px;color:var(--text);font-size:0.85rem;outline:none}
+.chat-input-area input:focus{border-color:var(--gold)}
+.chat-input-area input::placeholder{color:var(--text-dim)}
+.chat-input-area button{background:var(--gold);border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-input-area button svg{width:18px;height:18px;fill:#000}
+@media(max-width:768px){.stats-row,.diff-grid{grid-template-columns:repeat(2,1fr)}.chat-panel{width:calc(100% - 32px);right:16px;bottom:84px}}
+@media(max-width:480px){.stats-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="bg-mesh"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<nav><div class="nav-inner">
+<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+<a href="#" class="nav-brand">CP Solutions</a>
+</div></nav>
+
+<div class="container">
+<section class="hero">
+  <div class="badge">PYTHON &middot; C++ &middot; LEETCODE &middot; CODEFORCES</div>
+  <h1><span class="accent">Competitive Programming</span><br>Solutions</h1>
+  <p>135+ optimized solutions across LeetCode and Codeforces, covering arrays, graphs, dynamic programming, trees, and advanced algorithms.</p>
+</section>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-num">135</div><div class="stat-label">Problems Solved</div></div>
+  <div class="stat"><div class="stat-num">140</div><div class="stat-label">Solutions Files</div></div>
+  <div class="stat"><div class="stat-num">200</div><div class="stat-label">Day LeetCode Badge</div></div>
+  <div class="stat"><div class="stat-num">Top 5%</div><div class="stat-label">ASTU Entrance</div></div>
+</div>
+
+<h2 class="section-title">Difficulty <span class="accent">Breakdown</span></h2>
+<div class="diff-grid">
+  <div class="diff-card easy"><div class="count">46</div><h3>Easy</h3><p>Two Sum, Palindrome, Binary Search, Linked Lists, Bit Manipulation</p></div>
+  <div class="diff-card medium"><div class="count">75</div><h3>Medium</h3><p>Sliding Window, Graph BFS/DFS, DP, Backtracking, Monotonic Stack</p></div>
+  <div class="diff-card hard"><div class="count">14</div><h3>Hard</h3><p>Merge K Lists, Maximal Rectangle, Swim in Rising Water, Robot Collisions</p></div>
+</div>
+
+<h2 class="section-title">Topics <span class="accent">Covered</span></h2>
+<div class="topic-grid">
+  <div class="topic"><h4>Arrays & Hashing</h4><p>Two Sum, Group Anagrams, Rotate Image</p></div>
+  <div class="topic"><h4>Binary Search</h4><p>Search Rotated Array, Split Array Largest Sum</p></div>
+  <div class="topic"><h4>Sliding Window</h4><p>Longest Substring, K Different Integers</p></div>
+  <div class="topic"><h4>Dynamic Programming</h4><p>Climbing Stairs, LCS, Decode Ways, Predict Winner</p></div>
+  <div class="topic"><h4>Graph Theory</h4><p>Number of Islands, All Ancestors, Star Graph</p></div>
+  <div class="topic"><h4>Trees</h4><p>BST, Path Sum III, Binary Tree Directions</p></div>
+  <div class="topic"><h4>Stack & Queue</h4><p>Asteroid Collision, Remove K Digits, Monotonic Stack</p></div>
+  <div class="topic"><h4>Bit Manipulation</h4><p>Single Number, Hamming Distance, XOR Queries</p></div>
+  <div class="topic"><h4>Two Pointers</h4><p>3Sum Closest, 4Sum, Remove Duplicates</p></div>
+  <div class="topic"><h4>Heap / Priority Queue</h4><p>K Closest Points, Merge K Sorted Lists</p></div>
+  <div class="topic"><h4>Backtracking</h4><p>Combination Sum, Subsets, Letter Case Permutation</p></div>
+  <div class="topic"><h4>Math & Number Theory</h4><p>Pow(x,n), Pascal's Triangle, Happy Number</p></div>
+</div>
+
+<h2 class="section-title">Notable <span class="accent">Solutions</span></h2>
+<div class="sample-grid">
+  <div class="sample"><span class="tag hard">Hard</span><h4>Merge K Sorted Lists</h4><p>Divide and conquer approach with heap-based merging for optimal O(N log K) time complexity.</p></div>
+  <div class="sample"><span class="tag hard">Hard</span><h4>Maximal Rectangle</h4><p>Histogram-based DP solution using monotonic stack for O(mn) time on binary matrices.</p></div>
+  <div class="sample"><span class="tag hard">Hard</span><h4>Median of Two Sorted Arrays</h4><p>Binary search partitioning for O(log(m+n)) time on two sorted arrays.</p></div>
+  <div class="sample"><span class="tag medium">Medium</span><h4>Number of Islands</h4><p>BFS/DFS flood fill on 2D grid with visited tracking.</p></div>
+  <div class="sample"><span class="tag medium">Medium</span><h4>Longest Consecutive Sequence</h4><p>Hash set approach for O(n) time finding longest consecutive run.</p></div>
+  <div class="sample"><span class="tag medium">Medium</span><h4>Longest Increasing Path in Matrix</h4><p>DFS with memoization for topological ordering on grid.</p></div>
+</div>
+
+<h2 class="section-title">Tech <span class="accent">Stack</span></h2>
+<div class="tech-tags">
+  <span class="tech-tag">Python</span><span class="tech-tag">C++</span><span class="tech-tag">LeetCode</span>
+  <span class="tech-tag">Codeforces</span><span class="tech-tag">A2SV Training</span><span class="tech-tag">DSA</span>
+  <span class="tech-tag">Dynamic Programming</span><span class="tech-tag">Graph Theory</span>
+  <span class="tech-tag">Binary Search</span><span class="tech-tag">Greedy Algorithms</span>
+</div>
+
+<footer><p>Built by <a href="https://github.com/Kthesword" target="_blank">Kalid Adem</a> &middot; A2SV DSA Training &middot; ASTU</p></footer>
+</div>
+
+<button class="chat-toggle" onclick="toggleChat()" aria-label="Open chat"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+<div class="chat-panel" id="chatPanel">
+<div class="chat-header"><h3>CP Assistant</h3><button class="chat-close" onclick="toggleChat()">&times;</button></div>
+<div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Hey! Ask me about Kalid's competitive programming journey, solutions, or DSA topics!</div></div>
+<div class="chat-input-area"><input type="text" id="chatInput" placeholder="Ask about CP solutions..." onkeypress="if(event.key==='Enter')sendChat()"><button onclick="sendChat()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></div>
+</div>
+
+<script>
+const KB=[
+{k:["about","what","overview","repo","repository"],a:"This repository contains 135+ competitive programming solutions across LeetCode and Codeforces, primarily in Python. It covers data structures and algorithms including arrays, graphs, trees, dynamic programming, bit manipulation, and more."},
+{k:["stats","number","count","how many","solved"],a:"Kalid has solved 135 problems: 46 Easy, 75 Medium, and 14 Hard. The repo contains 140 solution files across various DSA topics. He earned the LeetCode 200 Days Badge and placed Top 5% in the ASTU entrance contest."},
+{k:["easy","beginner","simple"],a:"46 Easy problems solved, including classics like Two Sum, Palindrome Number, Valid Anagram, Climbing Stairs, Reverse Linked List, Binary Search variants, and bit manipulation basics like Single Number and Hamming Distance."},
+{k:["medium","intermediate"],a:"75 Medium problems covering Sliding Window (Longest Substring Without Repeating), Graph BFS/DFS (Number of Islands), DP (Decode Ways, LCS), Backtracking (Combination Sum, Subsets), Stack (Asteroid Collision), and Two Pointers (3Sum Closest, 4Sum)."},
+{k:["hard","difficult","challenging"],a:"14 Hard problems including: Merge K Sorted Lists (heap), Maximal Rectangle (monotonic stack), Median of Two Sorted Arrays (binary search), Swim in Rising Water (Dijkstra), Robot Collisions (stack), Split Array Largest Sum (binary search + greedy), and more."},
+{k:["language","python","c++","tech"],a:"Solutions are primarily in Python, with some C++ for performance-critical problems. Python is used for clean, readable solutions leveraging its standard library (heapq, collections, itertools). C++ is used for problems requiring strict time limits."},
+{k:["topic","category","type","area"],a:"Topics covered: Arrays & Hashing, Binary Search, Sliding Window, Dynamic Programming, Graph Theory (BFS/DFS/Union-Find), Trees (BST/traversal), Stack & Queue (monotonic), Bit Manipulation, Two Pointers, Heap/Priority Queue, Backtracking, and Math/Number Theory."},
+{k:["dp","dynamic programming","memoization"],a:"DP solutions include: Climbing Stairs, Decode Ways, Longest Common Subsequence, Predict the Winner, Maximal Square, Longest Increasing Path in Matrix, Solving Questions with Brainpower, and ASCII Delete Sum for Two Strings."},
+{k:["graph","bfs","dfs","island"],a:"Graph problems solved: Number of Islands (BFS/DFS), All Ancestors in DAG, Minimum Score Path, Minimum Height Trees, Star Graph Center, Largest Color Value (topological sort), and Map of Highest Peak (multi-source BFS)."},
+{k:["tree","bst","binary"],a:"Tree solutions include: Convert Sorted Array to BST, Sum Root to Leaf Numbers, Path Sum III, Insert into BST, Step-by-Step Directions in Binary Tree, and First Bad Version (binary search on versions)."},
+{k:["a2sv","training","dsa","learn"],a:"Kalid trained at A2SV (Africa to Silicon Valley) where he built strong DSA foundations in Python. The training focused on systematic problem-solving, pattern recognition, and optimal algorithm design across all major topics."},
+{k:["leetcode","badge","streak"],a:"Kalid earned the LeetCode 200 Days Badge for consistent daily problem-solving. He maintains a GitHub streak for regular commits and continues to solve problems across multiple difficulty levels."},
+{k:["codeforces","contest","competition"],a:"Kalid also participates on Codeforces with a separate repository (github.com/Kthesword/codeforces) for contest solutions. He placed Top 5% in the ASTU entrance programming contest."},
+{k:["approach","strategy","method","how"],a:"Each solution follows a structured approach: understand the problem constraints, identify the optimal data structure/algorithm pattern, implement with clean Python code, and analyze time/space complexity. Solutions aim for optimal or near-optimal complexity."},
+{k:["developer","kalid","who"],a:"Kalid Adem is a junior fullstack developer from Ethiopia who trained at A2SV and studies at ASTU. Beyond competitive programming, he builds Go backend APIs, Python tools, and React frontends. Contact: kjbuta@gmail.com"},
+{k:["stack","queue","monotonic"],a:"Stack solutions include: Asteroid Collision, Remove K Digits, Remove Duplicate Letters (monotonic stack), and Robot Collisions. These problems use stack-based approaches for O(n) solutions on sequence processing."},
+{k:["bit","xor","binary","manipulation"],a:"Bit manipulation solutions: Single Number (XOR), Single Number III, Hamming Distance, Counting Bits, Power of Two, Bitwise AND of Number Range, Find XOR Beauty, Minimize XOR, and XOR Queries of Subarray."},
+{k:["slide","window","substring"],a:"Sliding window solutions: Longest Substring Without Repeating Characters, Subarrays with K Different Integers, Longest Subarray of 1s After Deleting, Find All Anagrams, and Minimum Recolors for K Consecutive Black Blocks."}
+];
+function toggleChat(){document.getElementById('chatPanel').classList.toggle('open')}
+function sendChat(){const i=document.getElementById('chatInput');const m=i.value.trim();if(!m)return;addMsg(m,'user');i.value='';setTimeout(()=>addMsg(getResp(m),'bot'),400)}
+function addMsg(t,c){const d=document.createElement('div');d.className='chat-msg '+c;d.textContent=t;const m=document.getElementById('chatMessages');m.appendChild(d);m.scrollTop=m.scrollHeight}
+function getResp(q){const l=q.toLowerCase();let best=null,bs=0;for(const e of KB){let s=0;for(const k of e.k)if(l.includes(k))s++;if(s>bs){bs=s;best=e}}return best&&bs>0?best.a:"I can tell you about the 135+ CP solutions, difficulty breakdown (46 Easy, 75 Medium, 14 Hard), topics covered (DP, graphs, trees, etc.), A2SV training, or specific problem categories. What interests you?"}
+</script>
+</body>
+</html>
